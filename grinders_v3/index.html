@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRINDERS // EsportsBracket</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/v4.css">
+</head>
+<body data-role="viewer">
+<div class="grid"></div><div id="aura"></div>
+<header class="topnav"><div class="wrap tn">
+  <a class="brand mono flogo" href="#" onclick="window.scrollTo(0,0);return false"><span class="dot"></span>GRINDERS</a>
+  <nav class="flinks" aria-label="Site"><a href="#f-live">Live</a><a href="#f-prize">Prize pool</a><a href="#f-games">Games</a><a href="#f-teams">Teams</a><a href="#f-why">Why us</a></nav>
+  <div class="right">
+    <a class="out discord" id="discordBtn" href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener" aria-label="Join our Discord community"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 7h10a4 4 0 0 1 4 4v4a3 3 0 0 1-3 3h-1.2l-1.3-1.6h-5l-1.3 1.6H6a3 3 0 0 1-3-3v-4a4 4 0 0 1 4-4zm2.3 4.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5.4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg><span>Discord</span></a>
+    <button class="out" id="alertsBtn" type="button">Alerts</button>
+    <button class="pill on" id="signBtn" type="button">Sign in</button>
+    <button class="pill on hide" id="openBtn" type="button">Open dashboard</button>
+    <div class="chip mono hide" id="who"></div>
+    <button class="out hide" id="logout">LOGOUT</button>
+    <div class="chip mono clockchip"><b id="clk">--</b></div>
+  </div>
+</div></header>
+<div id="liveBanner" class="lbanner hide" role="status"></div>
+
+<div id="front"><div class="wrap">
+  <section class="fhero">
+    <div class="fh-left">
+      <span class="eyebrow mono">ESPORTS BRACKET ENGINE</span>
+      <h1>WELCOME <span id="sw" class="grad">GRINDERS</span></h1>
+      <p class="quote" aria-label="Focus. Frag. Finish."><span class="q1">Focus</span><span class="dt">.</span><span class="q2">Frag</span><span class="dt">.</span><span class="q3">Finish</span><span class="dt">.</span></p>
+      <div id="featured"></div>
+    </div>
+    <div class="fh-right">
+      <section class="panel" id="auth">
+      <h2 style="margin:0 0 6px">Sign in</h2>
+      <p class="sub mono" style="margin:0 0 14px">Use your Google account to enter the arena</p>
+      <button class="gbtn" id="g-btn" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></button>
+      <p class="gnote hide" id="g-note" aria-live="polite">Google sign-in turns on once Firebase keys are added in js/config.js. Use the demo below until then.</p>
+      <div id="roleStep" class="hide">
+        <p>Welcome! How will you use GRINDERS?</p>
+        <div class="roles"><button class="pill on" data-pick="player" type="button">Player</button><button class="pill" data-pick="viewer" type="button">Viewer</button></div>
+        <p class="note mono" style="margin-top:10px">Hosts are approved by email in js/config.js.</p>
+      </div>
+      <div id="devBox" class="hide"><div class="or"><span>or explore the demo</span></div>
+        <div class="roles"><button class="pill" data-dev="host" type="button">Host demo</button><button class="pill" data-dev="player" type="button">Player demo</button><button class="pill" data-dev="viewer" type="button">Viewer demo</button></div></div>
+    </section>
+      <section class="panel hide" id="welcomeBox"><h2 id="wb-name"></h2><p class="mono sub2" id="wb-role"></p>
+        <div class="wb-btns"><button class="pill on" data-go="list" type="button">Tournaments</button><button class="pill" data-go="live" type="button">Watch live</button><button class="pill" data-go="create" type="button">Host: create</button><button class="pill" data-go="teams" type="button">My team</button></div></section>
+    </div>
+  </section>
+  <section class="frow" id="f-live"><h3 class="lh">Live now</h3><div class="scroller" id="rowLive"></div></section>
+  <section class="frow"><h3 class="lh">Upcoming matches</h3><div class="scroller" id="rowUp"></div></section>
+  <section class="frow"><h3 class="lh">Top matches</h3><div class="scroller" id="rowTop"></div></section>
+  <section class="fsec" id="f-prize"><h3 class="lh">Prize pool &amp; rewards</h3><div id="prizeBox"></div></section>
+  <section class="fsec" id="f-games"><h3 class="lh">Games we host</h3><div id="gamesBox"></div></section>
+  <section class="fsec" id="f-why"><h3 class="lh">Why GRINDERS</h3><div class="why" id="whyBox"></div></section>
+  <section class="fsec" id="f-teams"><h3 class="lh">Teams</h3><div class="tstrip" id="teamsBox"></div><button class="pill on" data-go="teams" type="button">Register your team</button></section>
+  <section class="dcta">
+      <div><h3>Join the GRINDERS community</h3><p>Find teammates, get match alerts and talk to hosts on Discord.</p></div>
+      <a class="pill on dlink" id="discordCta" href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 7h10a4 4 0 0 1 4 4v4a3 3 0 0 1-3 3h-1.2l-1.3-1.6h-5l-1.3 1.6H6a3 3 0 0 1-3-3v-4a4 4 0 0 1 4-4zm2.3 4.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5.4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>&nbsp;Join our Discord</a>
+    </section>
+  <footer class="ffoot"><div class="ff-brand"><span class="dot"></span>GRINDERS</div><p>Tournament brackets and live results for esports events.</p>
+    <nav><a href="#f-live">Live</a><a href="#f-prize">Prize pool</a><a href="#f-games">Games</a><a href="#f-teams">Teams</a><a id="discordFoot" href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener">Discord</a></nav>
+    <small>Game names and art are illustrative. &copy; 2026 GRINDERS</small></footer>
+</div></div>
+
+<div id="app" class="hide">
+<div class="ticker"><div id="tk" class="mono"></div></div>
+<div class="wrap"><div class="shell">
+  <nav id="nav" aria-label="Dashboard">
+    <button class="pill" data-v="home">Home</button>
+    <button class="pill on" data-v="list">Tournaments</button>
+    <button class="pill" data-v="bracket">Bracket</button>
+    <button class="pill" data-v="live">Live</button>
+    <button class="pill" data-v="matches">Matches</button>
+    <button class="pill" data-v="rewards">Rewards</button>
+    <button class="pill" data-v="teams">Teams</button>
+    <button class="pill host-only" data-v="create">Create</button>
+    <button class="pill host-only" data-v="history">History</button>
+  </nav>
+  <div class="main">
+  <section id="v-list" class="view on">
+    <div class="stats">
+      <div class="stat"><b id="s1">0</b><span>Tournaments</span></div>
+      <div class="stat"><b id="s2">0</b><span>Live matches</span></div>
+      <div class="stat"><b id="s3">0</b><span>Matches left</span></div>
+    </div>
+    <div class="head"><h2>Tournaments</h2><button class="btn host-only" id="newT">New tournament</button></div>
+    <div class='panel pad hide' id='sb' style='border-color:var(--live);margin-bottom:14px'>Can&rsquo;t load saved tournaments &mdash; showing sample data</div>
+    <div class='tfilters'><input id='t-q' placeholder='Search tournaments' aria-label='Search tournaments'><select id='t-s' aria-label='Status'><option value=''>All statuses</option><option>Live</option><option>Completed</option><option>Draft</option></select></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="v-bracket" class="view">
+    <div class="head"><div><h2 id="bt"></h2><p class="mono" id="bs" style="margin:4px 0 0;color:var(--mut);font-size:.8rem"></p></div><div class='acts'><button class="btn ghost host-only" id="sim">Simulate game feed</button><button class="btn ghost" id="back">Back</button></div></div>
+    <div class='rtabs' id='rt'></div>
+    <div class="panel bracket" id="br"></div>
+    <div id="ch"></div>
+  </section>
+
+  <section id='v-live' class='view'>
+    <div class='head'><div><h2>Live dashboard</h2><p class='mono' id='lt' style='margin:4px 0 0;color:var(--mut);font-size:.8rem'></p></div><div class='acts'><span class='fresh mono' id='fresh'></span><button class='pill' id='proj' type='button'>Projector mode</button></div></div>
+    <div id='champ2'></div>
+    <div class='panel pad' style='margin-bottom:14px'><label for='follow'>Follow a team</label><select id='follow'></select><div id='mynext' style='margin-top:12px'></div></div>
+    <div class='lgrid'><div><h3 class='lh'>Live now</h3><div id='lnow'></div><h3 class='lh'>Up next</h3><div id='lup'></div></div><div><h3 class='lh'>Latest results</h3><div id='lres'></div></div></div>
+  </section>
+
+  <section id='v-matches' class='view'>
+    <div class='head'><h2>Matches</h2><button class='btn ghost' id='csv'>Export CSV</button></div>
+    <div class='panel pad filters'><select id='m-t' aria-label='Tournament'></select><select id='m-r' aria-label='Round'></select><select id='m-s' aria-label='Status'><option value=''>All statuses</option><option>Upcoming</option><option>Live</option><option>Done</option></select><input id='m-q' placeholder='Search team' aria-label='Search team'><label><input type='checkbox' id='m-b'>Show byes</label></div>
+    <div class='panel tw'><table id='mt'></table></div>
+  </section>
+
+  <section id='v-history' class='view'>
+    <div class='head'><div><h2>History</h2><p class='mono' style='margin:4px 0 0;color:var(--mut);font-size:.8rem'>Completed tournaments. Hosts can delete them here.</p></div></div>
+    <div id='hlist' class='hlist'></div>
+  </section>
+
+  <section id='v-create' class='view'>
+    <div class='head'><h2>Create tournament</h2></div>
+    <div class='create'>
+      <div class='panel pad'>
+        <label for='c-name'>Tournament name</label><input id='c-name' maxlength='40' placeholder='CampusClash 2026'>
+        <label for='c-game'>Game</label><input id='c-game' maxlength='40' placeholder='5v5 tactical shooter'>
+        <label for='c-date'>Date</label><input id='c-date' type='date'>
+        <label for='c-bo'>Best of</label><select id='c-bo'><option value='1/3'>Best of 1 (final: Best of 3)</option><option value='1'>Best of 1 (all rounds)</option><option value='3'>Best of 3 (all rounds)</option></select>
+        <label>Seeding</label><div class='seed'><button class='pill on' data-seed='order' type='button'>By order</button><button class='pill' data-seed='random' type='button'>Random</button></div>
+        <label for='c-teams'>Team names (one per line, 4-16 teams)</label><textarea id='c-teams' rows='9' placeholder='One team per line (4-16 teams)'></textarea>
+        <p class='err' id='c-err' aria-live='polite'></p>
+        <button class='btn' id='gen'>Generate bracket</button>
+      </div>
+      <div class='panel pad'>
+        <p class='mono note' id='pn'></p>
+        <div class='bracket' id='pb' style='padding:0;min-height:200px'><div class='soon' style='width:100%'>Generate a bracket to see the preview.</div></div>
+        <div id='swap' class='swap hide'><span class='mono note' style='margin:0'>SWAP TEAMS</span><select id='sa' aria-label='First team'></select><select id='sb' aria-label='Second team'></select><button class='pill' id='swp' type='button'>Swap</button></div>
+        <button class='btn' id='pub' disabled>Publish</button>
+      </div>
+    </div>
+  </section>
+
+  <section id='v-rewards' class='view'>
+    <div class='head'><div><h2>Rewards</h2><p class='sub2 mono'>Total prize pool: <b id='pool'></b></p></div></div>
+    <div id='rw-body'></div>
+  </section>
+
+  <section id='v-teams' class='view'>
+    <div class='head'><div><h2>Teams &amp; players</h2><p class='sub2 mono'>Register a team with a logo and players, join events, see your bracket.</p></div></div>
+    <div class='ttabs' id='tm-tabs'></div><div id='tm-body'></div>
+  </section>
+
+  <section id="v-soon" class="view"><div class="panel soon"><h2 id="st" style="color:#fff"></h2><p id="sp"></p></div></section>
+  </div>
+</div></div></div>
+<div id="gameModal" class="gm hide" role="dialog" aria-modal="true" aria-labelledby="gm-title"><div class="gm-box"><button class="gm-x" id="gm-x" type="button" aria-label="Close">&times;</button>
+  <div class="gm-top"><img id="gm-img" alt=""><div><p class="gm-k" id="gm-genre"></p><h3 id="gm-title"></h3><p id="gm-sub"></p></div></div><div id="gm-body"></div></div></div>
+<div id="toast" role="status"></div>
+<aside id='mp' class='mp hide' role='dialog' aria-label='Match panel'></aside>
+<div id='modal' class='modal hide' role='dialog' aria-modal='true' aria-labelledby='m-title'><div class='sheet'><h3 id='m-title'></h3><p id='m-text'></p><div class='mrow'><button class='pill' id='m-no' type='button'>Cancel</button><button class='pill danger' id='m-yes' type='button'>Delete</button></div></div></div>
+<div id="champOverlay" class="champ-ov hide" role="dialog" aria-label="Champions"><canvas id="confetti"></canvas>
+  <div class="co-box"><div class="co-crown">&#9819;</div><p class="mono co-k">CHAMPIONS</p><h2 id="co-team"></h2><p class="mono" id="co-sub"></p><button class="pill on" id="co-x" type="button">Continue</button></div></div>
+<script src="js/config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/sample-data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/rewards.js"></script>
+<script src="js/teams.js"></script>
+<script src="js/bracket.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/live.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/front.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
