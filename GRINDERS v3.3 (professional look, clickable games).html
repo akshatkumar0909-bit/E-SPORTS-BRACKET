@@ -609,10 +609,10 @@ header.topnav{background:rgba(11,15,23,.9);border-bottom:1px solid var(--bd)}
 // 1) Firebase web app config (Firebase console > Project settings > Your apps > Web app).
 //    These values are not secret, but they must be yours.
 var FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyBtvJ5NP9oCTBqNuGbGEFF0NENtnBwRHjo",
+  authDomain: "grinders-esports.firebaseapp.com",
+  projectId: "grinders-esports",
+  appId: "1:156535145852:web:016212b7efe806b10410f9"
 };
 
 // 2) Only these Google accounts can become HOST (everyone else picks Player or Viewer).
@@ -626,6 +626,30 @@ var DISCORD_URL = "https://discord.gg/YOUR_INVITE";
 var DEMO_LOGIN = false;
 
 </script>
+
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+  const app = initializeApp(FIREBASE_CONFIG);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("button");
+    if (!btn || !/sign in with google/i.test(btn.textContent || "")) return;
+
+    try {
+      const result = await signInWithPopup(auth, provider);
+      alert(`Welcome ${result.user.displayName}`);
+    } catch (err) {
+      console.error(err);
+      alert(err.message);
+    }
+  });
+</script>
+
 <script>
 // sample-data.js - seeded sample tournaments (one completed 8-team, one live 12-team, one draft).
 // Match format: [teamA, teamB, scoreA, scoreB, 'live'?, endedAt?, startedAt?]
